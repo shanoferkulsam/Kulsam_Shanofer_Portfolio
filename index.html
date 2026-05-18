@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kulsam Shanofer · Portfolio of Applied Learning — Fairness & Prediction Error</title>
+  <meta name="description" content="An interactive portfolio of applied learning in neuroscience research — including the synoptic narrative synthesis on fairness judgment and reward-risk prediction error learning. MSc Applied Neuroscience, King's College London." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23f6f1e7'/><circle cx='10' cy='12' r='2.6' fill='%23b04a3a'/><circle cx='22' cy='12' r='2.6' fill='%232b6c8a'/><circle cx='16' cy='22' r='2.6' fill='%23b8902f'/><circle cx='16' cy='6' r='2.6' fill='%235e3a87'/><path d='M10 12 L22 12 M10 12 L16 22 M22 12 L16 22 M16 6 L10 12 M16 6 L22 12' stroke='%231c1b18' stroke-width='0.8' fill='none' opacity='0.5'/></svg>" />
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Home">
+      <!-- SVG logo: minimal node network -->
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="12" r="2.6" fill="var(--ai-col)"/>
+        <circle cx="22" cy="12" r="2.6" fill="var(--vs-col)"/>
+        <circle cx="16" cy="22" r="2.6" fill="var(--vmpfc-col)"/>
+        <circle cx="16" cy="6" r="2.6" fill="var(--dacc-col)"/>
+        <path d="M10 12 L22 12 M10 12 L16 22 M22 12 L16 22 M16 6 L10 12 M16 6 L22 12" stroke="currentColor" stroke-width="0.7" fill="none" opacity="0.45"/>
+      </svg>
+      <span class="brand-text">
+        Kulsam Shanofer
+        <small>Portfolio · MSc Applied Neuroscience</small>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#modules">Modules</a>
+      <a href="#companions">Sister Projects</a>
+      <a href="#synoptic">Synoptic Project</a>
+      <a href="#web">Neural Web</a>
+      <a href="#journal">Journal</a>
+      <a href="#closing">Closing</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </nav>
+    <button class="theme-toggle hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Portfolio of Applied Learning · 2026</div>
+      <h1>To what extent do fairness judgment and reward-risk <em>prediction error</em> learning share neural substrates?</h1>
+      <p class="lede">A narrative synthesis of 16 fMRI studies, set within a wider Portfolio of Applied Learning from the MSc in Applied Neuroscience at the Institute of Psychiatry, Psychology &amp; Neuroscience, King's College London.</p>
+      <div class="byline">
+        <span><strong>Kulsam Shanofer Naina Mohamed</strong> · K 24098568</span>
+        <span><strong>Supervisor module</strong> · Synoptic Project</span>
+        <span><strong>Submitted</strong> · 6 May 2026</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <!-- Anatomical brain background + animated ROI network -->
+      <img class="hero-brain" src="assets/brain-diagram-clean.svg" alt=""/>
+      <svg viewBox="0 0 400 400">
+        <!-- Connections (six edges between four ROIs, anatomically placed) -->
+        <g stroke="var(--ink)" stroke-width="1" fill="none">
+          <path class="hero-conn" id="hc1" d="M150 120 L120 245"/>
+          <path class="hero-conn" id="hc2" d="M150 120 L210 195"/>
+          <path class="hero-conn" id="hc3" d="M150 120 L175 235"/>
+          <path class="hero-conn" id="hc4" d="M120 245 L175 235"/>
+          <path class="hero-conn" id="hc5" d="M120 245 L210 195"/>
+          <path class="hero-conn" id="hc6" d="M210 195 L175 235"/>
+        </g>
+        <!-- Wave overlay layer for travelling firings -->
+        <g id="hero-waves"></g>
+        <!-- Nodes (anatomically positioned ROIs) -->
+        <g>
+          <circle class="hero-node"         id="hn-dacc"  cx="150" cy="120" r="16" fill="var(--dacc-col)"  style="color: var(--dacc-col)"/>
+          <circle class="hero-node delay-1" id="hn-vmpfc" cx="120" cy="245" r="18" fill="var(--vmpfc-col)" style="color: var(--vmpfc-col)"/>
+          <circle class="hero-node delay-2" id="hn-ai"    cx="210" cy="195" r="15" fill="var(--ai-col)"    style="color: var(--ai-col)"/>
+          <circle class="hero-node delay-3" id="hn-vs"    cx="175" cy="235" r="14" fill="var(--vs-col)"    style="color: var(--vs-col)"/>
+        </g>
+        <!-- Labels with ivory pill backgrounds so they remain legible on any lobe colour -->
+        <g style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--ink);">
+          <rect x="126" y="92"  width="48" height="14" fill="rgba(250,246,239,0.95)" rx="2"/>
+          <text x="150" y="102" text-anchor="middle">dACC</text>
+          <rect x="62"  y="258" width="56" height="14" fill="rgba(250,246,239,0.95)" rx="2"/>
+          <text x="90"  y="268" text-anchor="middle">vmPFC</text>
+          <rect x="232" y="190" width="32" height="14" fill="rgba(250,246,239,0.95)" rx="2"/>
+          <text x="248" y="200" text-anchor="middle">AI</text>
+          <rect x="195" y="258" width="32" height="14" fill="rgba(250,246,239,0.95)" rx="2"/>
+          <text x="211" y="268" text-anchor="middle">VS</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW + EPIGRAPH ============ -->
+<section id="overview" class="container">
+  <div class="section-head reveal">
+    <div>
+      <div class="kicker">Portfolio overview</div>
+      <h2>A progression from evaluating research to designing and synthesising it.</h2>
+    </div>
+  </div>
+  <div class="hero-grid reveal" style="align-items: start;">
+    <div class="spaced">
+      <p>This portfolio documents my academic development during the MSc in Neuroscience at the Institute of Psychiatry, Psychology and Neuroscience — integrating research methods, critical analysis, ethics, and independent inquiry.</p>
+      <p>The first component establishes core skills in academic writing, critical appraisal, and evidence synthesis, alongside the application of ethical principles. The second develops methodological and analytical competence through a quantitative research proposal on intergenerational ADHD risk and practical SPSS training.</p>
+      <p>The synoptic project examines whether fairness processing reflects a specialised mechanism or a domain-general reinforcement learning system. Synthesising neuroimaging evidence across key brain regions, it supports a <strong>partial overlap model</strong> in which fairness emerges from prediction-error learning shaped by social context.</p>
+    </div>
+    <div>
+      <div class="pull">
+        “Until you make the unconscious conscious, it will direct your life, and you will call it fate.”
+        <cite>Carl Jung · Epigraph</cite>
+      </div>
+      <div class="stat-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="stat"><span class="v">16</span><span class="k">fMRI studies synthesised</span></div>
+        <div class="stat"><span class="v">768</span><span class="k">total participants</span></div>
+        <div class="stat"><span class="v">4</span><span class="k">primary brain regions</span></div>
+        <div class="stat"><span class="v">9–78</span><span class="k">age range (years)</span></div>
+      </div>
+      <figure class="qr-card" aria-label="QR code to live portfolio">
+        <img src="assets/portfolio-qr.png" alt="QR code linking to the live portfolio" />
+        <figcaption>Scan to explore<br><span>the live portfolio</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section id="modules" class="container">
+  <div class="section-head reveal">
+    <div>
+      <div class="kicker">Three components</div>
+      <h2>The portfolio in three movements.</h2>
+    </div>
+    <p class="section-sub">Each module builds methodological and ethical depth toward the independent synoptic project.</p>
+  </div>
+
+  <div class="modules">
+    <a class="module-card reveal" href="#m1">
+      <span class="module-num">7PADRERC · Module 1</span>
+      <h3>Reviewing &amp; Critical Analysis to Research Ethics</h3>
+      <p>Academic writing, peer review, PICO/PRISMA frameworks, BPS guidelines, vulnerable populations, NHS/HRA ethics. Assessed via a research poster on menstruation, academic performance and adolescent health.</p>
+      <span class="arrow">Explore module
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="module-card reveal" href="#m2">
+      <span class="module-num">7PADMPAR · Module 2</span>
+      <h3>Methods &amp; Procedures to Analysis &amp; Reporting</h3>
+      <p>Research design, sampling, measurement, descriptive and inferential statistics, SPSS training. A quantitative proposal on intergenerational ADHD plus a beginner-friendly ANOVA tutorial.</p>
+      <span class="arrow">Explore module
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="module-card reveal" href="#synoptic">
+      <span class="module-num">Synoptic Project</span>
+      <h3>Fairness &amp; Prediction-Error Learning</h3>
+      <p>A narrative synthesis of 16 fMRI studies asking whether fairness processing is a dedicated circuit or emerges from domain-general reinforcement learning shaped by social context.</p>
+      <span class="arrow">Read synthesis
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <!-- Module deep-dive tabs -->
+  <div id="m1" class="mt-3 reveal">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="m1a">Topics covered</button>
+      <button class="tab" data-tab="m1b">Assessment · research poster</button>
+    </div>
+    <div class="tab-panel active" id="m1a">
+      <p class="section-sub">Five-week module at the Institute of Psychiatry, Psychology and Neuroscience.</p>
+      <div class="modules" style="margin-top: 1.5rem;">
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">01 · Communication</span>
+          <h3 style="font-size: 1.1rem;">Foundations of research writing &amp; appraisal</h3>
+          <p>Structure of research papers, peer review, publication bias, narrative reviews, literature search strategy, critical synthesis.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">02 · Synthesis</span>
+          <h3 style="font-size: 1.1rem;">Systematic reviews &amp; meta-analysis</h3>
+          <p>PICO framework, PRISMA reporting, grey literature, effect size estimation, fixed/random effects models, heterogeneity.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">03 · Qualitative</span>
+          <h3 style="font-size: 1.1rem;">Thematic, IPA &amp; discourse analysis</h3>
+          <p>Inductive/deductive coding, double hermeneutic, language as social practice, qualitative data software.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">04 · Ethics</span>
+          <h3 style="font-size: 1.1rem;">Modern research ethics</h3>
+          <p>BPS guidelines, informed consent, deception, vulnerable populations, patient and public involvement.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">05 · Governance</span>
+          <h3 style="font-size: 1.1rem;">Ethics committees &amp; applications</h3>
+          <p>NHS / HRA / REC processes, Mental Capacity Act, Human Tissue Act, walk-through of applications, case study analysis.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">06 · Reflection</span>
+          <h3 style="font-size: 1.1rem;">Moral perspective on research design</h3>
+          <p>Participant rights, researcher responsibility, ethical issues across the research lifecycle.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="m1b">
+      <p>A research poster examining the impact of menstruation on academic performance and engagement in adolescent girls, synthesising existing literature to justify the research question, outline a proposed qualitative methodology (IPA / thematic analysis), and identify ethical considerations for sensitive health research with adolescents.</p>
+      <ul style="margin: 1rem 0 0; color: var(--ink-soft); font-size: 0.95rem;">
+        <li style="padding-left: 1.1rem; position: relative; margin-bottom: 0.4rem;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--accent);"></span>Single qualitative approach with primary data collection.</li>
+        <li style="padding-left: 1.1rem; position: relative; margin-bottom: 0.4rem;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--accent);"></span>Justification, positionality and reflexivity statement.</li>
+        <li style="padding-left: 1.1rem; position: relative; margin-bottom: 0.4rem;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--accent);"></span>Anticipated conference questions with reasoned answers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="m2" class="mt-3 reveal">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="m2a">Topics covered</button>
+      <button class="tab" data-tab="m2b">Assessment 1 · ADHD proposal</button>
+      <button class="tab" data-tab="m2c">Assessment 2 · SPSS tutorial</button>
+    </div>
+    <div class="tab-panel active" id="m2a">
+      <div class="modules" style="margin-top: 1.5rem;">
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">01 · Design</span>
+          <h3 style="font-size: 1.1rem;">Quantitative research design</h3>
+          <p>Descriptive, association and causal questions; experimental vs. observational; within- vs. between-subject designs.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">02 · Sampling</span>
+          <h3 style="font-size: 1.1rem;">Measurement &amp; randomisation</h3>
+          <p>Variable formats, mental health measurement issues, sampling types, randomisation techniques.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">03 · Statistics</span>
+          <h3 style="font-size: 1.1rem;">Inferential analysis</h3>
+          <p>Chi-square, t-tests, ANOVA, correlation and regression, confidence intervals, post-hoc.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">04 · Reporting</span>
+          <h3 style="font-size: 1.1rem;">Pitfalls &amp; dissemination</h3>
+          <p>Multiple comparisons, false positives/negatives, post-hoc hypothesising, publication and presentation.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">05 · Qualitative</span>
+          <h3 style="font-size: 1.1rem;">Qualitative design &amp; methods</h3>
+          <p>Interviews, focus groups, mixed methods, frameworks and writing-up.</p>
+        </div>
+        <div class="module-card" style="cursor: default;">
+          <span class="module-num">06 · Tools</span>
+          <h3 style="font-size: 1.1rem;">Analytical tools &amp; misconceptions</h3>
+          <p>Common pitfalls in qualitative analysis, recommended approaches, validity and trustworthiness.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="m2b">
+      <h3 style="font-family: var(--serif); font-weight: 500; font-size: 1.4rem; margin-bottom: 0.5rem;">Intergenerational transmission of ADHD symptoms</h3>
+      <p style="color: var(--ink-soft);">A cross-sectional study design investigating whether maternal ADHD symptoms at three temporal windows — childhood, the perinatal period, and current symptomology — correlate with the severity of ADHD symptoms in the offspring. Includes literature review, measurement selection, methodological justification, and a comprehensive ethical framework.</p>
+    </div>
+    <div class="tab-panel" id="m2c">
+      <h3 style="font-family: var(--serif); font-weight: 500; font-size: 1.4rem; margin-bottom: 0.5rem;">Is music beneficial for learning?</h3>
+      <p style="color: var(--ink-soft);">A beginner-friendly SPSS tutorial walking first-year psychology students through one-way ANOVA: rock vs. classical vs. no music (N = 30). Covers data entry, variable definition, descriptive statistics, ANOVA, Bonferroni post-hoc, and APA-format reporting. After Bonferroni correction, only the classical-vs-rock contrast remained significant.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.9rem;">An interactive companion tutorial is available at <a href="https://shanoferkulsam.github.io/SPSS-ANOVA-Tutorial/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">shanoferkulsam.github.io/SPSS-ANOVA-Tutorial</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANION WORKS ============ -->
+<section id="companions" class="companions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Three sister projects · The wider portfolio</div>
+        <h2>Before the synthesis — three modular pieces that built the ground beneath it.</h2>
+      </div>
+      <p style="max-width: 38ch; color: var(--muted); font-size: 0.95rem;">Two research-methods modules and a quantitative proposal — a research poster, an SPSS / statistical reasoning companion, and a cross-sectional ADHD study. Each is a one-pane glimpse; deeper versions linked.</p>
+    </div>
+
+    <div class="companion-grid reveal">
+      <!-- 1. Research Poster (qualitative) -->
+      <article class="comp-card preview">
+        <span class="comp-tag">01 · Research poster · Qualitative</span>
+        <h3>Period Pain &amp; Performance — adolescent girls’ learning through discomfort.</h3>
+        <button class="comp-thumb poster" data-lightbox="poster" aria-label="Open full poster">
+          <img src="./assets/poster-p1.jpeg" alt="Research poster: Period Pain and Performance — A Qualitative Exploration of Adolescent Girls’ Experiences in Educational Contexts. King’s College London. K24098568." loading="lazy"/>
+        </button>
+        <p class="comp-glimpse">An IPA-grounded qualitative proposal examining how adolescent girls interpret dysmenorrhoea and its impact on cognition, learning, and academic performance — transforming pain into progress by building supportive learning environments.</p>
+        <div class="comp-meta">
+          <span><strong>Method</strong> · IPA</span>
+          <span><strong>Sample</strong> · 16 girls, ages 12–17</span>
+        </div>
+        <a class="comp-cta" href="#poster-walkthrough">Open companion</a>
+        <a class="comp-cta comp-live" href="https://shanoferkulsam.github.io/period_pain_poster/" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+      </article>
+
+      <!-- 2. SPSS Tutorial -->
+      <article class="comp-card preview">
+        <span class="comp-tag">02 · SPSS tutorial · Interactive</span>
+        <h3>Choosing the right statistical test — a guided walkthrough.</h3>
+        <div class="comp-thumb" aria-hidden="true">
+          <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+            <path d="M20 60 L60 40 L100 50 L140 25 L180 35 L220 18" stroke="var(--accent)" stroke-width="1.6" fill="none"/>
+            <circle cx="20" cy="60" r="3" fill="var(--accent)"/>
+            <circle cx="60" cy="40" r="3" fill="var(--accent)"/>
+            <circle cx="100" cy="50" r="3" fill="var(--accent)"/>
+            <circle cx="140" cy="25" r="3" fill="var(--gold)"/>
+            <circle cx="180" cy="35" r="3" fill="var(--accent)"/>
+            <circle cx="220" cy="18" r="3" fill="var(--gold)"/>
+            <rect x="10" y="68" width="220" height="1" fill="var(--ink)" opacity="0.2"/>
+            <rect x="10" y="10" width="1" height="60" fill="var(--ink)" opacity="0.2"/>
+          </svg>
+        </div>
+        <p class="comp-glimpse">A teaching demo that turns the SPSS / ANOVA decision tree into something you can click through — from data type and design, all the way to the correct test and the assumptions it carries.</p>
+        <div class="comp-meta">
+          <span><strong>Format</strong> · Interactive</span>
+          <span><strong>Module</strong> · 7PADMPAR</span>
+        </div>
+        <a class="comp-cta" href="#spss-walkthrough">Open companion</a>
+        <a class="comp-cta comp-live" href="https://shanoferkulsam.github.io/SPSS-ANOVA-Tutorial/" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+      </article>
+
+      <!-- 3. ADHD Quantitative Proposal -->
+      <article class="comp-card preview">
+        <span class="comp-tag">03 · Quantitative proposal</span>
+        <h3>Maternal ADHD &amp; child ADHD — a cross-sectional study.</h3>
+        <div class="comp-thumb" aria-hidden="true">
+          <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+            <!-- mother-child cross-sectional motif: two distributions linked -->
+            <path d="M20 55 Q40 30 60 55 T100 55" stroke="var(--accent)" stroke-width="1.4" fill="none" opacity="0.85"/>
+            <path d="M140 55 Q160 22 180 55 T220 55" stroke="var(--gold)" stroke-width="1.4" fill="none" opacity="0.9"/>
+            <line x1="100" y1="55" x2="140" y2="55" stroke="var(--ink)" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.5"/>
+            <text x="60" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="var(--accent)" opacity="0.85">MATERNAL</text>
+            <text x="180" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="var(--gold)" opacity="0.95">CHILD</text>
+            <circle cx="120" cy="55" r="3" fill="var(--ink)" opacity="0.5"/>
+          </svg>
+        </div>
+        <p class="comp-glimpse">A cross-sectional proposal on the <em>intergenerational transmission of ADHD symptoms</em> — asking how maternal ADHD across <em>three temporal windows</em> (childhood, perinatal, current) predicts the severity of ADHD in offspring. Built on stimulus papers by Ni et al. (2023) and Humphreys et al. (2019), structured as a seed-fund grant application.</p>
+        <div class="comp-meta">
+          <span><strong>Design</strong> · Cross-sectional</span>
+          <span><strong>Module</strong> · 7PADMPAR</span>
+        </div>
+        <a class="comp-cta" href="#temporal-windows">Open companion</a>
+        <a class="comp-cta comp-live" href="https://shanoferkulsam.github.io/maternal-adhd-pathways/" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+      </article>
+    </div>
+
+    <!-- ============ INTERACTIVE COMPANION: RESEARCH POSTER (QUALITATIVE) ============ -->
+    <div id="poster-walkthrough" class="temporal poster-walk reveal">
+      <div class="temporal-head">
+        <div class="kicker">Interactive companion · 7PADRERC</div>
+        <h3>Period Pain &amp; Performance — a glimpse of the qualitative poster</h3>
+        <p class="temporal-intro">Hover (or tap) each step to read what that part of the poster does — from the gap in the literature, through the IPA design, to the ethical and educational stakes. The full poster opens from the thumbnail above.</p>
+      </div>
+
+      <div class="temporal-stage">
+        <div class="temporal-row maternal">
+          <div class="temporal-row-label"><span class="row-tag">Poster spine</span></div>
+          <div class="temporal-track quint">
+            <div class="track-line" aria-hidden="true"></div>
+
+            <button class="tw-node maternal" data-poster="rationale" aria-controls="poster-panel" aria-label="Rationale and gap">
+              <span class="node-dot"></span>
+              <span class="node-label">Rationale</span>
+              <span class="node-sub">The silent gap</span>
+            </button>
+
+            <button class="tw-node maternal" data-poster="question" aria-controls="poster-panel" aria-label="Research question">
+              <span class="node-dot"></span>
+              <span class="node-label">Research question</span>
+              <span class="node-sub">Lived experience</span>
+            </button>
+
+            <button class="tw-node maternal" data-poster="method" aria-controls="poster-panel" aria-label="IPA design">
+              <span class="node-dot"></span>
+              <span class="node-label">IPA design</span>
+              <span class="node-sub">16 girls · ages 12–17</span>
+            </button>
+
+            <button class="tw-node maternal" data-poster="ethics" aria-controls="poster-panel" aria-label="Ethics">
+              <span class="node-dot"></span>
+              <span class="node-label">Ethics</span>
+              <span class="node-sub">Vulnerable adolescents</span>
+            </button>
+
+            <button class="tw-node maternal" data-poster="anticipated" aria-controls="poster-panel" aria-label="Anticipated conference questions">
+              <span class="node-dot"></span>
+              <span class="node-label">Anticipated Q&amp;A</span>
+              <span class="node-sub">Conference responses</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="temporal-link" aria-hidden="true">
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+            <line x1="20" y1="20" x2="300" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="20" x2="580" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="6" x2="300" y2="34" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <polygon points="300,40 294,32 306,32" fill="var(--ink)" opacity="0.55"/>
+          </svg>
+          <span class="link-label">leads to</span>
+        </div>
+
+        <div class="temporal-row outcome">
+          <div class="temporal-row-label"><span class="row-tag outcome">Impact</span></div>
+          <div class="temporal-track single">
+            <button class="tw-node child" data-poster="impact" aria-controls="poster-panel" aria-label="Impact and implications">
+              <span class="node-dot"></span>
+              <span class="node-label">From pain to progress</span>
+              <span class="node-sub">Educational &amp; clinical implications</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="temporal-detail">
+        <div id="poster-panel" class="tw-panel" aria-live="polite">
+          <div class="tw-panel-default">
+            <p class="tw-default-text">Select a step above to read its part of the poster story.</p>
+          </div>
+          <div class="tw-panel-content" hidden>
+            <div class="tw-panel-head">
+              <span class="tw-panel-tag"></span>
+              <h4 class="tw-panel-title"></h4>
+            </div>
+            <dl class="tw-panel-grid">
+              <div><dt>What this section does</dt><dd class="pw-purpose"></dd></div>
+              <div><dt>Key content</dt><dd class="pw-content"></dd></div>
+              <div><dt>Why it matters</dt><dd class="pw-why"></dd></div>
+              <div><dt>Design choice</dt><dd class="pw-choice"></dd></div>
+            </dl>
+          </div>
+          <div class="tw-panel-qa" hidden>
+            <div class="tw-panel-head">
+              <span class="tw-panel-tag qa-tag"></span>
+              <h4 class="tw-panel-title qa-title"></h4>
+            </div>
+            <ol class="qa-list">
+              <li class="qa-item"><div class="qa-q"><span class="qa-label">Q1</span><span class="qa-text qa-q1"></span></div><div class="qa-a"><span class="qa-label">A1</span><span class="qa-text qa-a1"></span></div></li>
+              <li class="qa-item"><div class="qa-q"><span class="qa-label">Q2</span><span class="qa-text qa-q2"></span></div><div class="qa-a"><span class="qa-label">A2</span><span class="qa-text qa-a2"></span></div></li>
+              <li class="qa-item"><div class="qa-q"><span class="qa-label">Q3</span><span class="qa-text qa-q3"></span></div><div class="qa-a"><span class="qa-label">A3</span><span class="qa-text qa-a3"></span></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="tw-aside">
+          <div class="tw-aside-tag">The line the poster holds</div>
+          <p>Dysmenorrhoea is one of the most common reasons adolescent girls miss school, yet their own account of <em>how pain shapes learning</em> is rarely written into the educational record. The poster proposes an IPA study that listens before it measures — turning private discomfort into a teachable, supportable phenomenon inside the classroom.</p>
+          <p style="margin-top: 0.8rem; font-size: 0.9rem;">An interactive companion site is available at <a href="https://shanoferkulsam.github.io/period_pain_poster/" target="_blank" rel="noopener noreferrer">shanoferkulsam.github.io/period_pain_poster</a>.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ INTERACTIVE COMPANION: SPSS / ANOVA TUTORIAL ============ -->
+    <div id="spss-walkthrough" class="temporal spss-walk reveal">
+      <div class="temporal-head">
+        <div class="kicker">Interactive companion · 7PADMPAR</div>
+        <h3>Choosing the right test — a glimpse of the SPSS / ANOVA tutorial</h3>
+        <p class="temporal-intro">Hover (or tap) each step to follow the decision path a first-year student takes — from the research question and dataset, through assumption checks and one-way ANOVA, to APA-style reporting and post-hoc interpretation.</p>
+      </div>
+
+      <div class="temporal-stage">
+        <div class="temporal-row maternal">
+          <div class="temporal-row-label"><span class="row-tag">Decision path</span></div>
+          <div class="temporal-track quad">
+            <div class="track-line" aria-hidden="true"></div>
+
+            <button class="tw-node maternal" data-spss="question" aria-controls="spss-panel" aria-label="Research question and variables">
+              <span class="node-dot"></span>
+              <span class="node-label">Question &amp; variables</span>
+              <span class="node-sub">IV · DV · design</span>
+            </button>
+
+            <button class="tw-node maternal" data-spss="test" aria-controls="spss-panel" aria-label="Choosing the test">
+              <span class="node-dot"></span>
+              <span class="node-label">Choose the test</span>
+              <span class="node-sub">One-way ANOVA</span>
+            </button>
+
+            <button class="tw-node maternal" data-spss="assumptions" aria-controls="spss-panel" aria-label="Assumption checks">
+              <span class="node-dot"></span>
+              <span class="node-label">Assumptions</span>
+              <span class="node-sub">Normality · homogeneity</span>
+            </button>
+
+            <button class="tw-node maternal" data-spss="posthoc" aria-controls="spss-panel" aria-label="Post hoc tests">
+              <span class="node-dot"></span>
+              <span class="node-label">Post-hoc</span>
+              <span class="node-sub">Bonferroni</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="temporal-link" aria-hidden="true">
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+            <line x1="20" y1="20" x2="300" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="20" x2="580" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="6" x2="300" y2="34" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <polygon points="300,40 294,32 306,32" fill="var(--ink)" opacity="0.55"/>
+          </svg>
+          <span class="link-label">reports as</span>
+        </div>
+
+        <div class="temporal-row outcome">
+          <div class="temporal-row-label"><span class="row-tag outcome">Output</span></div>
+          <div class="temporal-track single">
+            <button class="tw-node child" data-spss="report" aria-controls="spss-panel" aria-label="APA-style reporting">
+              <span class="node-dot"></span>
+              <span class="node-label">APA reporting</span>
+              <span class="node-sub">F, df, p, post-hoc summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="temporal-detail">
+        <div id="spss-panel" class="tw-panel" aria-live="polite">
+          <div class="tw-panel-default">
+            <p class="tw-default-text">Select a step above to follow the tutorial's reasoning.</p>
+          </div>
+          <div class="tw-panel-content" hidden>
+            <div class="tw-panel-head">
+              <span class="tw-panel-tag"></span>
+              <h4 class="tw-panel-title"></h4>
+            </div>
+            <dl class="tw-panel-grid">
+              <div><dt>What this step asks</dt><dd class="sw-purpose"></dd></div>
+              <div><dt>In this dataset</dt><dd class="sw-content"></dd></div>
+              <div><dt>Decision rule</dt><dd class="sw-why"></dd></div>
+              <div><dt>Why it matters for the reader</dt><dd class="sw-choice"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="tw-aside">
+          <div class="tw-aside-tag">The tutorial's design philosophy</div>
+          <p>The tutorial is built for first-year psychology students learning their first inferential test. Rather than a recipe of clicks, it makes the reasoning visible — <em>why</em> ANOVA, <em>what</em> the assumptions protect, and <em>how</em> a clean APA sentence carries the whole analysis. A fully interactive web version lives at <a href="https://shanoferkulsam.github.io/SPSS-ANOVA-Tutorial/" target="_blank" rel="noopener noreferrer">shanoferkulsam.github.io/SPSS-ANOVA-Tutorial</a>.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ INTERACTIVE COMPANION: THREE TEMPORAL WINDOWS ============ -->
+    <div id="temporal-windows" class="temporal reveal">
+      <div class="temporal-head">
+        <div class="kicker">Interactive companion · 7PADMPAR</div>
+        <h3>Three temporal windows — a walkthrough of the proposal's measurement architecture</h3>
+        <p class="temporal-intro">Hover (or tap) each node to read the construct it captures, the candidate instrument, why this window matters, and the methodological risk that has to be defended.</p>
+      </div>
+
+      <div class="temporal-stage">
+        <!-- Maternal timeline -->
+        <div class="temporal-row maternal">
+          <div class="temporal-row-label"><span class="row-tag">Maternal predictors</span></div>
+          <div class="temporal-track">
+            <div class="track-line" aria-hidden="true"></div>
+
+            <button class="tw-node maternal" data-window="childhood" aria-controls="tw-panel" aria-label="Mother's childhood ADHD symptoms">
+              <span class="node-dot"></span>
+              <span class="node-label">Mother's childhood</span>
+              <span class="node-sub">Retrospective recall</span>
+            </button>
+
+            <button class="tw-node maternal" data-window="perinatal" aria-controls="tw-panel" aria-label="Perinatal symptomology">
+              <span class="node-dot"></span>
+              <span class="node-label">Perinatal period</span>
+              <span class="node-sub">Pregnancy &amp; postpartum</span>
+            </button>
+
+            <button class="tw-node maternal" data-window="current" aria-controls="tw-panel" aria-label="Current maternal ADHD symptomology">
+              <span class="node-dot"></span>
+              <span class="node-label">Current symptomology</span>
+              <span class="node-sub">Adult phenotype</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Linking arrow -->
+        <div class="temporal-link" aria-hidden="true">
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+            <line x1="20" y1="20" x2="300" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="20" x2="580" y2="20" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <line x1="300" y1="6" x2="300" y2="34" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+            <polygon points="300,40 294,32 306,32" fill="var(--ink)" opacity="0.55"/>
+          </svg>
+          <span class="link-label">predicts</span>
+        </div>
+
+        <!-- Outcome row -->
+        <div class="temporal-row outcome">
+          <div class="temporal-row-label"><span class="row-tag outcome">Outcome</span></div>
+          <div class="temporal-track single">
+            <button class="tw-node child" data-window="child" aria-controls="tw-panel" aria-label="Child ADHD severity">
+              <span class="node-dot"></span>
+              <span class="node-label">Child ADHD severity</span>
+              <span class="node-sub">Behavioural &amp; clinical phenotype</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="temporal-detail">
+        <!-- Hover/click panel -->
+        <div id="tw-panel" class="tw-panel" aria-live="polite">
+          <div class="tw-panel-default">
+            <p class="tw-default-text">Select a window above to read its measurement story.</p>
+          </div>
+          <div class="tw-panel-content" hidden>
+            <div class="tw-panel-head">
+              <span class="tw-panel-tag"></span>
+              <h4 class="tw-panel-title"></h4>
+            </div>
+            <dl class="tw-panel-grid">
+              <div><dt>Construct</dt><dd class="tw-construct"></dd></div>
+              <div><dt>Candidate measure</dt><dd class="tw-measure"></dd></div>
+              <div><dt>Why this window</dt><dd class="tw-rationale"></dd></div>
+              <div><dt>Methodological risk</dt><dd class="tw-risk"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Side justification -->
+        <aside class="tw-aside">
+          <div class="tw-aside-tag">Why cross-sectional, not longitudinal</div>
+          <p>A longitudinal birth-cohort design would be ideal but exceeds the seed-fund scope and timeline. A cross-sectional architecture — drawing on Ni et al. (2023) and Humphreys et al. (2019) — lets us hold the three maternal windows side by side as predictors of present-day child severity, accepting recall and state–trait limitations as the price of feasibility, and naming them explicitly in the methodological justification.</p>
+          <p style="margin-top: 0.8rem; font-size: 0.9rem;">An interactive companion site is available at <a href="https://shanoferkulsam.github.io/maternal-adhd-pathways/" target="_blank" rel="noopener noreferrer">shanoferkulsam.github.io/maternal-adhd-pathways</a>.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Transition note into the synoptic -->
+    <p class="comp-transition reveal">These three pieces feed the synoptic question that follows — each a different lens on how minds learn, suffer, and adapt.</p>
+  </div>
+</section>
+
+<!-- ============ SYNOPTIC: ABSTRACT ============ -->
+<section id="synoptic" class="synoptic">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Synoptic project · Abstract</div>
+        <h2>Fairness emerges from a socially contextualised domain-general reinforcement learning architecture.</h2>
+      </div>
+    </div>
+    <div class="hero-grid reveal" style="align-items: start;">
+      <div class="spaced">
+        <p><strong>Background.</strong> Fairness processing is a fundamental component of human social behaviour underpinning cooperation, norm enforcement and moral judgement. Neuroimaging has consistently implicated the anterior insula (AI), ventral striatum (VS), ventromedial prefrontal cortex (vmPFC) and dorsal anterior cingulate cortex (dACC) in responses to fairness violations. Many of these regions are also central to domain-general reward and risk prediction-error (PE) learning.</p>
+        <p><strong>Aim.</strong> To examine the extent to which the neural mechanisms underlying fairness processing in the human brain are distinct from or shared with those involved in reward and risk PE learning, and how sensitive these mechanisms are to social context and experience.</p>
+        <p><strong>Method.</strong> Systematic search of Embase, MEDLINE and APA PsycInfo identified <strong>16 eligible neuroimaging studies</strong> — 11 fairness and 5 PE — synthesised narratively across AI, VS, vmPFC and dACC.</p>
+        <p><strong>Conclusion.</strong> The evidence does not support a dedicated fairness circuit. Instead, fairness processing emerges as a socially contextualised domain-general reinforcement learning architecture in which PE computation, salience detection and value integration interact.</p>
+      </div>
+      <div>
+        <h4 style="font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">Result summary by region</h4>
+        <table class="details-table" aria-label="Findings by region">
+          <thead><tr><th>Region</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AI</strong></td><td>Unsigned PE &amp; salience — fair and unfair offers <span class="tag overlap">overlap</span></td></tr>
+            <tr><td><strong>VS</strong></td><td>PE during fairness violation, same architecture as non-social reward <span class="tag overlap">overlap</span></td></tr>
+            <tr><td><strong>vmPFC</strong></td><td>Social-value integration interface <span class="tag overlap">partial</span></td></tr>
+            <tr><td><strong>dACC</strong></td><td>Tracks norm violations, not classical reward PE <span class="tag distinct">distinct</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.8rem;">Keywords · Fairness · Prediction error · Social cognition · Value integration · Reinforcement learning · Neuroimaging</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">A fully interactive narrative synthesis companion lives at <a href="https://shanoferkulsam.github.io/Narrative-Synthesis/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">shanoferkulsam.github.io/Narrative-Synthesis</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE NEURAL WEB ============ -->
+<section id="web" class="container">
+  <div class="section-head reveal">
+    <div>
+      <div class="kicker">Interactive · Figure summary</div>
+      <h2>The neural web of fairness &amp; prediction-error processing.</h2>
+    </div>
+    <p class="section-sub">Hover or click a region to read what it does, where it overlaps with reward learning, and where it dissociates. Toggle the flow arrows to follow the processing sequence.</p>
+  </div>
+
+  <div class="synoptic-grid reveal">
+    <div class="brain-wrap" id="brainWrap" aria-label="Interactive brain region diagram">
+      <div class="brain-bg" aria-hidden="true"></div>
+      <svg viewBox="0 0 600 600" id="brainSvg" role="img" aria-label="Brain regions involved in fairness and prediction-error processing">
+        <defs>
+          <radialGradient id="brainHalo" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+          </radialGradient>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-soft)"/>
+          </marker>
+        </defs>
+        <circle cx="300" cy="300" r="260" fill="url(#brainHalo)"/>
+
+        <!-- ============ Connections (flows) ============ -->
+        <g id="flowsLayer">
+          <!-- Mentalising → expectations to AI and vmPFC -->
+          <path class="flow" id="f0" data-flow="expect" data-to="AI" d="M 175 175 Q 200 215 235 245" stroke="var(--mentalising-col)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+          <path class="flow" id="f1" data-flow="expect" data-to="vmPFC" d="M 175 175 Q 260 230 335 360" stroke="var(--mentalising-col)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+          <!-- AI → VS  (salience handed off) -->
+          <path class="flow" id="f2" data-flow="salience" data-to="VS" d="M 270 270 Q 340 300 390 280" stroke="var(--ai-col)" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+          <!-- VS → vmPFC (PE → value) -->
+          <path class="flow" id="f3" data-flow="pe" data-to="vmPFC" d="M 420 305 Q 395 360 370 380" stroke="var(--vs-col)" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+          <!-- vmPFC → dACC (value → conflict) -->
+          <path class="flow" id="f4" data-flow="value" data-to="dACC" d="M 335 360 Q 340 270 325 220" stroke="var(--vmpfc-col)" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+          <!-- dACC → behavioural adjustment -->
+          <path class="flow" id="f5" data-flow="conflict" data-to="behaviour" d="M 365 175 Q 430 165 475 180" stroke="var(--dacc-col)" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+        </g>
+
+        <!-- ============ Wave overlay (gold pulse, fires along a flow) ============ -->
+        <g id="wavesLayer" aria-hidden="true">
+          <path class="synoptic-wave" id="w0" d="M 175 175 Q 200 215 235 245"/>
+          <path class="synoptic-wave" id="w1" d="M 175 175 Q 260 230 335 360"/>
+          <path class="synoptic-wave" id="w2" d="M 270 270 Q 340 300 390 280"/>
+          <path class="synoptic-wave" id="w3" d="M 420 305 Q 395 360 370 380"/>
+          <path class="synoptic-wave" id="w4" d="M 335 360 Q 340 270 325 220"/>
+          <path class="synoptic-wave" id="w5" d="M 365 175 Q 430 165 475 180"/>
+        </g>
+
+        <!-- ============ Regions ============ -->
+        <!-- Mentalising network (TPJ / dmPFC) -->
+        <g class="region" data-region="mentalising" tabindex="0" aria-label="Mentalising network">
+          <circle cx="170" cy="170" r="38" fill="var(--mentalising-col)" opacity="0.92"/>
+          <text class="region-label" x="170" y="172" text-anchor="middle" fill="white">Mentalising</text>
+          <text class="region-sublabel" x="170" y="188" text-anchor="middle" fill="white">TPJ · dmPFC</text>
+        </g>
+
+        <!-- AI -->
+        <g class="region" data-region="AI" tabindex="0" aria-label="Anterior Insula">
+          <circle cx="240" cy="275" r="42" fill="var(--ai-col)" opacity="0.95"/>
+          <text class="region-label" x="240" y="277" text-anchor="middle" fill="white">AI</text>
+          <text class="region-sublabel" x="240" y="293" text-anchor="middle" fill="white">Salience</text>
+        </g>
+
+        <!-- VS -->
+        <g class="region" data-region="VS" tabindex="0" aria-label="Ventral Striatum">
+          <circle cx="425" cy="275" r="44" fill="var(--vs-col)" opacity="0.95"/>
+          <text class="region-label" x="425" y="277" text-anchor="middle" fill="white">VS</text>
+          <text class="region-sublabel" x="425" y="293" text-anchor="middle" fill="white">PE</text>
+        </g>
+
+        <!-- vmPFC -->
+        <g class="region" data-region="vmPFC" tabindex="0" aria-label="Ventromedial prefrontal cortex">
+          <circle cx="335" cy="395" r="48" fill="var(--vmpfc-col)" opacity="0.95"/>
+          <text class="region-label" x="335" y="397" text-anchor="middle" fill="white">vmPFC</text>
+          <text class="region-sublabel" x="335" y="413" text-anchor="middle" fill="white">Value</text>
+        </g>
+
+        <!-- dACC -->
+        <g class="region" data-region="dACC" tabindex="0" aria-label="Dorsal Anterior Cingulate Cortex">
+          <circle cx="325" cy="180" r="40" fill="var(--dacc-col)" opacity="0.95"/>
+          <text class="region-label" x="325" y="182" text-anchor="middle" fill="white">dACC</text>
+          <text class="region-sublabel" x="325" y="198" text-anchor="middle" fill="white">Conflict</text>
+        </g>
+
+        <!-- Output node (behaviour) -->
+        <g class="region" data-region="behaviour" tabindex="0" aria-label="Behavioural adjustment">
+          <circle cx="495" cy="185" r="26" fill="var(--ink)" opacity="0.94"/>
+          <text class="region-label" x="495" y="183" text-anchor="middle" fill="var(--bg)" style="font-size: 9px;">Behaviour</text>
+          <text class="region-sublabel" x="495" y="197" text-anchor="middle" fill="var(--bg)" style="opacity: 0.8;">Output</text>
+        </g>
+
+        <!-- Legend of stages along bottom -->
+        <g style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--muted);">
+          <text x="60" y="570">① Expectation</text>
+          <text x="195" y="570">② Salience</text>
+          <text x="315" y="570">③ Prediction error</text>
+          <text x="460" y="570">④ Value · Conflict</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="region-info" id="regionInfo" aria-live="polite">
+      <span class="ri-chip" id="riChip" style="background: var(--ink);">Hover a region</span>
+      <h3 id="riTitle">A circuit, not a single seat.</h3>
+      <p class="ri-role" id="riRole">Fairness emerges from interacting domain-general systems.</p>
+      <p id="riBody">Fairness expectations are built upstream by mentalising regions, made salient by the anterior insula, computed as prediction errors in the ventral striatum, integrated into socially-contextual value by vmPFC, and translated into behavioural adjustment by dACC.</p>
+      <div id="riList"></div>
+      <div class="ri-finding" id="riFinding">Click a region for region-specific findings from the synthesis.</div>
+
+      <div class="legend" aria-label="Filter by region">
+        <button data-filter="all" class="active"><span class="swatch" style="background: var(--ink);"></span>All</button>
+        <button data-filter="AI"><span class="swatch" style="background: var(--ai-col);"></span>AI</button>
+        <button data-filter="VS"><span class="swatch" style="background: var(--vs-col);"></span>VS</button>
+        <button data-filter="vmPFC"><span class="swatch" style="background: var(--vmpfc-col);"></span>vmPFC</button>
+        <button data-filter="dACC"><span class="swatch" style="background: var(--dacc-col);"></span>dACC</button>
+        <button data-filter="mentalising"><span class="swatch" style="background: var(--mentalising-col);"></span>Mentalising</button>
+      </div>
+
+      <div class="flow-toggles">
+        <strong style="color: var(--ink); margin-right: 0.4rem; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; font-family: var(--mono);">Show flow:</strong>
+        <label><input type="checkbox" data-flowtoggle="expect" checked> Expectation</label>
+        <label><input type="checkbox" data-flowtoggle="salience" checked> Salience</label>
+        <label><input type="checkbox" data-flowtoggle="pe" checked> PE</label>
+        <label><input type="checkbox" data-flowtoggle="value" checked> Value</label>
+        <label><input type="checkbox" data-flowtoggle="conflict" checked> Conflict</label>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ METHODS / PRISMA ============ -->
+<section class="container">
+  <div class="section-head reveal">
+    <div>
+      <div class="kicker">Methods · PRISMA flow</div>
+      <h2>How the 16 included studies were identified.</h2>
+    </div>
+    <p class="section-sub">Two parallel searches — fairness in one stream, prediction error in the other — were screened against eligibility criteria and integrated at the synthesis stage.</p>
+  </div>
+  <div class="prisma reveal">
+    <div class="prisma-col">
+      <h4>Stream 1 · Fairness</h4>
+      <div class="prisma-step"><span class="label">Records identified (Embase, MEDLINE, PsycInfo)</span><span class="num">195</span></div>
+      <div class="prisma-step excluded"><span class="label">Duplicates removed</span><span class="num">147</span></div>
+      <div class="prisma-step"><span class="label">Articles screened for full-text review</span><span class="num">48</span></div>
+      <div class="prisma-step excluded"><span class="label">Excluded after full-text review</span><span class="num">37</span></div>
+      <div class="prisma-step final"><span class="label">Eligible fairness studies</span><span class="num">11</span></div>
+    </div>
+    <div class="prisma-col">
+      <h4>Stream 2 · Prediction error</h4>
+      <div class="prisma-step"><span class="label">Records identified</span><span class="num">110</span></div>
+      <div class="prisma-step excluded"><span class="label">Duplicates removed</span><span class="num">80</span></div>
+      <div class="prisma-step"><span class="label">Papers remaining</span><span class="num">30</span></div>
+      <div class="prisma-step excluded"><span class="label">Excluded after content review</span><span class="num">25</span></div>
+      <div class="prisma-step final"><span class="label">Eligible PE studies</span><span class="num">5</span></div>
+    </div>
+  </div>
+  <p class="center" style="margin-top: 1.5rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink-soft); font-style: italic;">→ <strong style="font-style: normal; color: var(--ink); font-family: var(--sans);">16 studies</strong> taken forward into narrative synthesis</p>
+</section>
+
+<!-- ============ OVERLAP TABLE ============ -->
+<section class="container">
+  <div class="section-head reveal">
+    <div>
+      <div class="kicker">Result · Table 5 (interactive)</div>
+      <h2>Where fairness and prediction-error processing overlap — and where they don't.</h2>
+    </div>
+  </div>
+  <div class="reveal">
+    <table class="details-table" aria-label="Neural overlap table">
+      <thead><tr><th>Region</th><th>Role in fairness</th><th>Role in PE learning</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color: var(--ai-col);">Anterior Insula</strong><br><small style="color: var(--muted);">Salience network</small></td>
+          <td>Activated in 10/11 fairness studies; U-shaped response to advantageous &amp; disadvantageous inequality; modulated by social observation &amp; loss framing.</td>
+          <td>Tracks unsigned PE magnitude &amp; risk PE; encodes fictive PE and emotional valence; aligns with interoception.</td>
+          <td><span class="tag overlap">Computational overlap</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--vs-col);">Ventral Striatum</strong><br><small style="color: var(--muted);">Reward / RL</small></td>
+          <td>Activated in 4 fairness studies; valence-graded PE (ventromedial = +PE, dorsolateral = −PE); retaliation in Dictator Game.</td>
+          <td>Satisfies axiomatic properties of canonical reward PE; encodes self-directed factual &amp; fictive PE.</td>
+          <td><span class="tag overlap">Direct overlap</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--vmpfc-col);">vmPFC / mPFC</strong><br><small style="color: var(--muted);">Value integration</small></td>
+          <td>Activated for unfair offers; sensitive to social context (ingroup, human vs. computer, identity fusion); norm-shift after preconditioning.</td>
+          <td>Tracks subjective experienced value rather than raw PE; encodes other-directed value PE (rostral mPFC).</td>
+          <td><span class="tag overlap">Partial overlap</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--dacc-col);">dACC / ACC</strong><br><small style="color: var(--muted);">Conflict monitoring</small></td>
+          <td>Activated in 7 fairness studies; scales with degree of norm violation; modulated by social context &amp; relationship status.</td>
+          <td>Negative association with unexpected outcome value; no direct reward-PE coding; tracks norm-violation downstream of striatal PE.</td>
+          <td><span class="tag distinct">Mechanistic dissociation</span></td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--mentalising-col);">Mentalising</strong><br><small style="color: var(--muted);">TPJ · dmPFC · STS</small></td>
+          <td>Constructs the socially informed expectations against which fairness deviations are measured.</td>
+          <td>Not central to canonical PE coding — provides expectation context that PE systems then update against.</td>
+          <td><span class="tag">Upstream</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CONCLUSION STRIP ============ -->
+<section class="conclusion">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Conclusion</div>
+        <h2>A partial overlap model.</h2>
+      </div>
+    </div>
+    <div class="hero-grid reveal" style="align-items: start;">
+      <div>
+        <p style="font-size: 1.1rem;">Fairness relies on shared PE and value-learning mechanisms, while acquiring its distinctively social character through context-sensitive expectation formation and social inference processes.</p>
+        <p style="margin-top: 1rem;">This architecture explains the dual nature of fairness behaviour, which appears both universal and flexible — rooted in general learning principles yet shaped by culture, identity, and experience.</p>
+      </div>
+      <div class="stat-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="stat"><span class="v">AI</span><span class="k">Domain-general salience</span></div>
+        <div class="stat"><span class="v">VS</span><span class="k">Reward + norm PE</span></div>
+        <div class="stat"><span class="v">vmPFC</span><span class="k">Socially modulated value</span></div>
+        <div class="stat"><span class="v">dACC</span><span class="k">Conflict, not PE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL / REFLECTIVE ============ -->
+<section id="journal" class="journal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Project journal · Reflective appraisal</div>
+        <h2>The journey behind the synthesis.</h2>
+      </div>
+    </div>
+
+    <div class="journal-grid reveal">
+      <div class="journal-card">
+        <h3>An ambition narrowed into rigour</h3>
+        <p>The original framing was that fairness is a palimpsest — innate predisposition first written by evolution, overwritten by social learning, and continuously reconfigured by prediction error across the lifespan.</p>
+        <p>The first genuinely scientific decision in this programme was choosing rigour over ambition: narrowing to a question that could be answered with integrity. A well-bounded question, answered carefully, contributes more than an expansive one answered partially.</p>
+      </div>
+      <div class="journal-card">
+        <h3>An unexpected insight</h3>
+        <p>Evidence that AI, VS, vmPFC and dACC process fairness violations using the same computational principles as non-social reward learning was unexpected. The same mechanism that can generate justice may, under different learning histories, generate tribalism, polarisation or prejudice — each internally coherent, each the product of a particular learning trajectory.</p>
+      </div>
+      <div class="journal-card">
+        <h3>Engineering → neuroscience</h3>
+        <p>Through network theory in telecommunications, I learned that the principles governing telephone networks and the internet were derived from a simplified biological model. If that abstracted structure could sustain global communication, what must the original architecture be capable of? That question never left me.</p>
+      </div>
+      <div class="journal-card">
+        <h3>Phenomenology, without knowing it had a name</h3>
+        <p><strong style="color: var(--ink); font-weight: 500; font-style: italic; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px;">“I just want to understand his world.”</strong> Years later I realised I had been inside that journey for twenty years without noticing how much time had passed. Years of observing my son, interpreting his behaviour, and building a working model of his world turned out to be a structured form of inquiry all along. Exposure to IPA and thematic analysis named what I had been doing, and gave it method.</p>
+      </div>
+    </div>
+
+    <div class="hero-grid mt-3" style="align-items: start;">
+      <div class="reveal">
+        <h3 style="font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin-bottom: 1rem;">Timeline</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2003 · Chennai</div>
+            <div class="tl-title">BE Electronics &amp; Communication Engineering</div>
+            <div class="tl-body">MGR Research Institute, India. Network theory introduces the neural network as a model — the question that never left.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2003 – 2024</div>
+            <div class="tl-title">Twenty years of lived inquiry</div>
+            <div class="tl-body">Stepping away from formal study to support my son: picture exchange, augmented communication, multiple therapies. Years of phenomenology without yet having the name for it.</div>
+            <div class="tl-quote">“When we are no longer able to change a situation, we are challenged to change ourselves.”<cite>Viktor E. Frankl</cite></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024 – 2025</div>
+            <div class="tl-title">Returning to formal study</div>
+            <div class="tl-body">MSc Applied Neuroscience at the Institute of Psychiatry, Psychology &amp; Neuroscience, King's College London.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">May 2026</div>
+            <div class="tl-title">Synoptic project submitted</div>
+            <div class="tl-body">A narrative synthesis arguing for a partial overlap model of fairness and prediction-error learning.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Next</div>
+            <div class="tl-title">PhD in evolutionary psychology</div>
+            <div class="tl-body">How evolutionary pressures shape the neural mechanisms of fairness, and how prediction-error processes serve as the substrate through which social norms are learned, refined, and sometimes distorted across generations.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="pull">
+          “I arrived as an engineer shaped by the world my son lives in. I leave as a researcher committed to understanding it with the rigour, care, and responsibility it demands.”
+          <cite>Reflective appraisal</cite>
+        </div>
+        <!-- Maya Angelou — paired with the reflective appraisal: the years of inquiry that lived inside before they had a name -->
+        <div class="pull-companion">
+          “There is no greater agony than bearing an untold story inside you.”
+          <cite>Maya Angelou</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Acknowledgements — emphasised ============ -->
+    <div class="ack reveal">
+      <div class="section-head" style="margin-bottom: 1rem;">
+        <div>
+          <div class="kicker">Acknowledgements</div>
+          <h2 style="font-size: var(--text-xl); max-width: 30ch;">At the heart of this work — and at the end of this journey — are two people.</h2>
+        </div>
+      </div>
+
+      <div class="ack-grid">
+        <article class="ack-card featured" aria-label="To my son">
+          <span class="ack-to">To my son</span>
+          <h3>At the heart of this work is my son.</h3>
+          <p><strong>Long before I had the language of neuroscience, I was trying to understand his world.</strong></p>
+          <p>It is because of him that I am here, and because of him that these questions matter to me <strong>not as abstract academic exercises, but as lived and urgent realities</strong>.</p>
+          <p>This portfolio is, in many ways, <strong>written to better understand him</strong>.</p>
+          <div class="son-quote">
+            “The world needs all kinds of minds.”
+            <cite>Temple Grandin</cite>
+          </div>
+        </article>
+
+        <article class="ack-card featured" aria-label="To my husband">
+          <span class="ack-to">To my husband</span>
+          <h3>I dedicate this portfolio to my husband.</h3>
+          <p>Through every doubt and moment of uncertainty, <strong>his belief never wavered</strong>.</p>
+          <p>When my confidence faltered, <strong>he carried certainty for both of us</strong>. Without his steady encouragement, I do not believe this journey would have reached its end.</p>
+          <p><em>In every hour that doubt found me, he stood in its way and said — <strong>“you can win.”</strong> I could not always believe him, but his voice was the place I kept returning to.</em></p>
+          <p>This portfolio, and the path it represents, <strong>is as much his as it is mine</strong>.</p>
+        </article>
+      </div>
+
+      <p class="ack-faculty">With gratitude, also, to the faculty and teaching fellows of the Institute of Psychiatry, Psychology and Neuroscience at King’s College London — for their patience, kindness, and support throughout this programme, particularly as I returned to formal education after many years away.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CLOSING · The shape of the work ============ -->
+<section id="closing" class="closing">
+  <div class="closing-inner">
+    <div class="closing-kicker">Closing · The shape of the work</div>
+
+    <p class="closing-recursion">
+      <span class="closing-word">Recursion</span> — when something born from an original returns to illuminate the original itself.
+    </p>
+
+    <p class="closing-line">
+      From networks to synapses, from engineering to neuroscience, from a mother's search to a researcher's purpose — <em>my journey has become its own recursive circuit back to the human mind.</em>
+    </p>
+
+    <p class="closing-bridge">
+      And perhaps the most meaningful part has been <em>the gap itself</em>. Two neurons do not touch, yet meaning travels across the space between them.
+    </p>
+
+    <figure class="closing-verse">
+      <blockquote>
+        <span class="verse-line verse-accent">Like the gap of the synapse,</span>
+        <span class="verse-line">the distance between two points is where the Great Work occurs.</span>
+        <span class="verse-line">It is the threshold of choice, where the chaos of the many</span>
+        <span class="verse-line">is distilled into the truth of the one.</span>
+      </blockquote>
+      <figcaption>— Kulsam Shanofer Naina Mohamed</figcaption>
+    </figure>
+
+    <p class="closing-final-wrap">
+      <span class="closing-final">My life, like a synapse<span class="neuron-glyph" aria-hidden="true"><svg viewBox="0 0 80 40" preserveAspectRatio="xMidYMid meet"><g class="neuron-dendrites"><path class="stroke" stroke-width="2" d="M8 8 L26 20  M10 32 L26 20  M2 20 L26 20  M16 4 L26 20  M16 36 L26 20"/></g><circle class="fill neuron-soma" cx="34" cy="20" r="7"/><path class="stroke neuron-axon" stroke-width="2.2" d="M41 20 L72 20"/><circle class="fill neuron-terminal" cx="74" cy="20" r="2.2"/><circle class="neuron-ripple" cx="34" cy="20" r="7"/></svg></span> &mdash;<br/>the gaps did not break the connection.<br/>They carried the signal forward.</span>
+    </p>
+
+    <div class="closing-rule" aria-hidden="true"></div>
+
+    <div class="closing-sig">
+      <span>Kulsam Shanofer Naina Mohamed</span>
+      <span class="sig-dot">·</span>
+      <span>K 24098568</span>
+      <span class="sig-dot">·</span>
+      <span>May 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>About this portfolio</h5>
+        <p>Portfolio of Applied Learning submitted as a requirement for the MSc in Applied Neuroscience at King's College London. Student ID K 24098568.</p>
+        <p>This interactive companion summarises and visualises the portfolio for accessible reference. The full written submission contains the complete references, appendices, glossary and figures.</p>
+      </div>
+      <div>
+        <h5>Companions</h5>
+        <ul>
+          <li><a href="https://shanoferkulsam.github.io/SPSS-ANOVA-Tutorial" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">SPSS ANOVA tutorial</a></li>
+          <li><a href="https://shanoferkulsam.github.io/Narrative-Synthesis" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Narrative synthesis diagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Section index</h5>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#synoptic">Synoptic project</a></li>
+          <li><a href="#web">Neural web</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-rule">
+      <span>© 2026 Kulsam Shanofer Naina Mohamed · K 24098568</span>
+      <span>Institute of Psychiatry, Psychology &amp; Neuroscience · King's College London</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox for poster -->
+<div class="lightbox" id="posterLightbox" role="dialog" aria-label="Research poster, full size" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close poster view">Close ✕</button>
+  <div class="lightbox-inner">
+    <img src="./assets/poster-p1.jpeg" alt="Research poster page 1 — Period Pain and Performance"/>
+    <img src="./assets/poster-p2.jpeg" alt="Research poster page 2 — Justification and Reflection"/>
+  </div>
+</div>
+
+</main>
+<script src="./app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="transform:translate(-${scrollX}px,-${scrollY}px);transform-origin:top left">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
